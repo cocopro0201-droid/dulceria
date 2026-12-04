@@ -1,0 +1,77 @@
+{% extends "tienda/base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>🍭 Bienvenido a Dulcería Lulu</h1>
+    <p>Encuentra tus dulces favoritos por nombre, código de barras o categoría</p>
+    <form method="get" class="buscador d-flex gap-2">
+        <input type="text" name="q" value="{{ q }}" class="form-control"
+               placeholder="¿Qué se te antoja hoy?">
+        <button type="submit" class="btn btn-dulce">Buscar</button>
+        {% if q %}
+        <a href="{% url 'producto_lista' %}" class="btn btn-outline-secondary rounded-pill">Limpiar</a>
+        {% endif %}
+    </form>
+</section>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for p in productos %}
+    <div class="col">
+        <div class="card tarjeta-dulce h-100">
+            {% if p.imagen %}
+            <img src="{{ p.imagen.url }}" class="tarjeta-img" alt="{{ p.nombre }}">
+            {% else %}
+            <div class="tarjeta-placeholder">🍬</div>
+            {% endif %}
+            <div class="card-body">
+                <span class="badge badge-categoria mb-2">{{ p.categoria.nombre }}</span>
+                <h5 class="card-title mb-1">{{ p.nombre }}</h5>
+                {% if p.presentacion %}
+                <small class="text-muted d-block">{{ p.presentacion }}</small>
+                {% endif %}
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="precio">${{ p.precio }}</span>
+                    {% if p.stock <= 5 %}
+                    <span class="badge bg-danger rounded-pill">¡Quedan {{ p.stock }}!</span>
+                    {% else %}
+                    <span class="badge bg-success-subtle text-success-emphasis rounded-pill">Stock: {{ p.stock }}</span>
+                    {% endif %}
+                </div>
+                {% if user.is_authenticated %}
+                <div class="mt-3 d-flex gap-2">
+                    <a href="{% url 'producto_editar' p.pk %}" class="btn btn-sm btn-menta flex-fill">✏️ Editar</a>
+                    <a href="{% url 'producto_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger rounded-pill flex-fill">🗑️ Eliminar</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <div style="font-size:4rem">🔍</div>
+        <p class="text-muted">No se encontraron productos.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="mt-5">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">« Anterior</a>
+        </li>
+        {% endif %}
+        <li class="page-item disabled">
+            <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        </li>
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}">Siguiente »</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

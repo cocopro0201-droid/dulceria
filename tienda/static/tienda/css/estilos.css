@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+    --rosa: #ff5c8a;
+    --rosa-oscuro: #e63e72;
+    --rosa-claro: #ffe3ec;
+    --menta: #7ee0c3;
+    --amarillo: #ffd166;
+    --crema: #fff8f0;
+    --texto: #3b2f3a;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Navbar */
+.navbar-dulceria {
+    background: linear-gradient(90deg, var(--rosa), #ff8fab);
+    box-shadow: 0 4px 12px rgba(255, 92, 138, .3);
+}
+.navbar-dulceria .navbar-brand { font-size: 1.6rem; font-weight: 600; color: #fff; }
+
+/* Banner */
+.hero {
+    background: linear-gradient(135deg, var(--rosa-claro), #fff3c4);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.hero h1 { color: var(--rosa-oscuro); font-weight: 600; }
+.hero p { margin-bottom: 1.5rem; }
+
+/* Botones */
+.btn-dulce {
+    background: var(--rosa);
+    border: none;
+    color: #fff;
+    border-radius: 50rem;
+    padding: .5rem 1.4rem;
+    font-weight: 700;
+}
+.btn-dulce:hover { background: var(--rosa-oscuro); color: #fff; }
+.btn-menta {
+    background: var(--menta);
+    border: none;
+    color: #1d4d41;
+    border-radius: 50rem;
+    font-weight: 700;
+}
+.btn-menta:hover { background: #5fd1af; color: #1d4d41; }
+
+/* Buscador */
+.buscador {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.buscador .form-control {
+    border-radius: 50rem;
+    border: 2px solid var(--rosa-claro);
+    padding: .7rem 1.2rem;
+}
+.buscador .form-control:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 .2rem rgba(255, 92, 138, .2);
+}
+
+/* Tarjetas */
+.tarjeta-dulce {
+    border: none;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+.tarjeta-dulce:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(255, 92, 138, .25);
+}
+.tarjeta-img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+.tarjeta-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--rosa-claro), #fff3c4);
+}
+.precio {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: var(--rosa-oscuro);
+    font-weight: 600;
+}
+.badge-categoria {
+    background: var(--menta);
+    color: #1d4d41;
+    border-radius: 50rem;
+    font-weight: 700;
+}
+
+/* Paginación */
+.pagination .page-link {
+    color: var(--rosa-oscuro);
+    border-radius: 50rem;
+    margin: 0 3px;
+    border: none;
+}
+.pagination .page-link:hover { background: var(--rosa-claro); }
+
+/* Formularios */
+.form-card {
+    border: none;
+    border-radius: 1.2rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+.form-control, .form-select { border-radius: .8rem; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 .2rem rgba(255, 92, 138, .2);
+}
+
+/* Login (los campos vienen sin clases de Bootstrap) */
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: .5rem .9rem;
+    border: 1px solid #ced4da;
+    border-radius: .8rem;
+}
+.login-form input:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 .2rem rgba(255, 92, 138, .2);
+}
+
+footer.pie {
+    text-align: center;
+    padding: 1.5rem 0;
+    color: #8a7a86;
+    font-size: .9rem;
+}
